@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مستر طارق السيوفي | خبير الكيمياء للثانوية العامة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #070d19;
+      --bg-card: #111c33;
+      --bg-card-hover: #162442;
+      --primary: #06b6d4;
+      --primary-dark: #0891b2;
+      --accent: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      background-image: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.14), transparent 55%);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: rgba(17, 28, 51, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 6px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* الواجهة الرئيسية */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--primary);
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .avatar-circle {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid #334155;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #27354f;
+    }
+
+    /* شريط الإحصائيات */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stat-box span {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* عناوين الأقسام */
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    /* كروت المواعيد */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .schedule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      transition: 0.2s;
+    }
+
+    .schedule-card.featured {
+      border-right-color: var(--accent);
+      background: linear-gradient(145deg, #111c33, #0f292e);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-header h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .price-tag {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .schedule-card.featured .price-tag {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+    }
+
+    .schedule-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* قسم الحصة التجريبية */
+    .demo-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .demo-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .video-placeholder {
+      background: #090f1d;
+      border: 1px dashed #334155;
+      border-radius: 14px;
+      padding: 32px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-icon {
+      width: 54px;
+      height: 54px;
+      background: #ef4444;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+    }
+
+    /* مميزات النظام */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .feature-item h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .feature-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* روابط التواصل */
+    .socials {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .social-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+      <div class="logo">⚗️ أ/ طارق السيوفي</div>
+      <a href="https://wa.me/201000000000?text=السلام%20عليكم%20عايز%20استفسر%20عن%20حجز%20الكيمياء" class="nav-btn">تواصل مباشر</a>
+    </nav>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero">
+      <span class="badge">دفعة ٢٠٢٧ — الثانوية العامة والأزهرية</span>
+      <div class="avatar-circle">🧪</div>
+      <h1>مستر طارق السيوفي</h1>
+      <p>الكيمياء مش حفظ معادلات وخلاص.. معانا هتفهم كل تفاعل من جذوره وتحل أصعب أفكار النظام الجديد بثقة.</p>
+      <div class="cta-group">
+        <a href="https://wa.me/201000000000?text=السلام%20عليكم%20عايز%20احجز%20مكاني%20في%20مجموعات%20الكيمياء" class="btn-primary">احجز مكانك الآن (واتساب)</a>
+        <a href="#demo" class="btn-secondary">شاهد حصة تجريبية</a>
+      </div>
+    </section>
+
+    <!-- الإحصائيات -->
+    <div class="stats">
+      <div class="stat-box">
+        <h3>+١٢</h3>
+        <span>سنة خبرة</span>
+      </div>
+      <div class="stat-box">
+        <h3>+٤٥٠٠</h3>
+        <span>طالب وطالبة</span>
+      </div>
+      <div class="stat-box">
+        <h3>١٠٠٪</h3>
+        <span>متابعة أسبوعية</span>
+      </div>
+    </div>
+
+    <!-- المواعيد والباقات -->
+    <h2 class="section-title">📅 المواعيد والباقات المتاحة</h2>
+    <div class="cards-grid">
+      <div class="schedule-card featured">
+        <div class="card-header">
+          <h3>الصف الثالث الثانوي — أونلاين (المنصة + Zoom)</h3>
+          <span class="price-tag">١٨٠ جنيه / شهرياً</span>
+        </div>
+        <p>حصتين أسبوعياً (الأحد والأربعاء الساعة ٨ مساءً) + حصة لايف لحل الواجب والأسئلة الصعبة + امتحان إلكتروني أسبوعي.</p>
+        <a href="https://wa.me/201000000000?text=حجز%20باقة%20تالتة%20ثانوي%20اونلاين" class="card-link">احجز في المجموعة دي ←</a>
+      </div>
+
+      <div class="schedule-card">
+        <div class="card-header">
+          <h3>الصف الثالث الثانوي — سنتر (الدقي / مدينة نصر)</h3>
+          <span class="price-tag">الحجز بالأسبقية</span>
+        </div>
+        <p>السبت والثلاثاء الساعة ٤ عصراً — شامل المذكرة المطبوعة واختبارات دورية وتقرير شهري لولي الأمر.</p>
+        <a href="https://wa.me/201000000000?text=حجز%20باقة%20تالتة%20ثانوي%20سنتر" class="card-link">استفسر عن الأماكن المتاحة ←</a>
+      </div>
+
+      <div class="schedule-card">
+        <div class="card-header">
+          <h3>الصف الأول والثاني الثانوي — تأسيس شامل</h3>
+          <span class="price-tag">١٤٠ جنيه / شهرياً</span>
+        </div>
+        <p>الاتنين والخميس الساعة ٦ مساءً — تأسيس قوي في المعادلات والحساب الكيميائي يؤهلك لتالتة ثانوي بدون عقدة.</p>
+        <a href="https://wa.me/201000000000?text=حجز%20اولى%20او%20تانية%20ثانوي" class="card-link">احجز مكانك الآن ←</a>
+      </div>
+    </div>
+
+    <!-- الحصة التجريبية -->
+    <h2 class="section-title" id="demo">🎬 جرب أسلوب الشرح بنفسك</h2>
+    <div class="demo-box">
+      <p>شوف ملخص شرح الباب الأول (العناصر الانتقالية) مجاناً قبل ما تقرر تشترك:</p>
+      <div class="video-placeholder">
+        <a href="https://www.youtube.com" target="_blank" class="play-icon">▶</a>
+        <strong>محاضرة تأسيس الكيمياء والجدول الدوري</strong>
+        <span style="font-size: 12px; color: #94a3b8;">اضغط للمشاهدة على يوتيوب</span>
+      </div>
+    </div>
+
+    <!-- مميزات النظام -->
+    <h2 class="section-title">⚡ ليه الطلاب بيختاروا نظامنا؟</h2>
+    <div class="features">
+      <div class="feature-item">
+        <h4>📝 بنك أسئلة شامل</h4>
+        <p>حل أفكار الكتب الخارجية وامتحانات السنين اللي فاتت خطوة بخطوة.</p>
+      </div>
+      <div class="feature-item">
+        <h4>📊 متابعة ولي الأمر</h4>
+        <p>رسالة أسبوعية بدرجات الطالب ونسبة حضوره في كل حصة وامتحان.</p>
+      </div>
+    </div>
+
+    <!-- روابط التواصل -->
+    <div class="socials">
+      <a href="#" class="social-btn">📺 قناة اليوتيوب</a>
+      <a href="#" class="social-btn">✈️ جروب التليجرام</a>
+      <a href="#" class="social-btn">📘 صفحة الفيسبوك</a>
+    </div>
+
+    <footer>
+      جميع الحقوق محفوظة © ٢٠٢٦ — مستر طارق السيوفي
+    </footer>
+  </div>
+
+</body>
+</html>
